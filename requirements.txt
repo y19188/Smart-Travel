@@ -1,0 +1,15 @@
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7
+python-a2a==0.5.4
+langchain==0.3.26
+langchain-core==0.3.72
+langchain-openai==0.3.28
+openai==1.97.1
+httpx==0.28.1
+mysql-connector-python==9.4.0
+pymilvus==3.0.5
+python-dotenv==1.1.1
+requests==2.32.4
+pytz==2025.2
+schedule==1.2.2

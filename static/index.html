@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Travel · 智能旅行助手</title>
+  <link rel="icon" href="/static/voyage.svg">
+  <link rel="stylesheet" href="/static/travel.css">
+  <link rel="stylesheet" href="/static/answer.css">
+  <script src="/static/vendor/purify.min.js" defer></script>
+  <script type="module" src="/static/travel.js"></script>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true"></div>
+  <header>
+    <button id="home" aria-label="旅行首页" class="brand"><img src="/static/voyage.svg" alt="">Smart-Travel</button>
+    <nav aria-label="旅行工具">
+      <button data-panel="agents" aria-label="助手能力"><i data-icon="compass"></i><span>助手能力</span></button>
+      <button data-panel="history" aria-label="对话记录"><i data-icon="history"></i><span>对话记录</span></button>
+      <button data-panel="profile" aria-label="旅行偏好"><i data-icon="sliders"></i><span>旅行偏好</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>下一站，想去<span>哪里</span>？</h1>
+      <p><span>从一张车票到一段旅程，</span>和我聊聊你的旅行计划</p>
+    </section>
+    <section class="chat-messages" id="chatMessages" aria-label="当前对话" role="log"></section>
+    <section class="composer-area">
+      <button id="resume" hidden><i data-icon="chat"></i>返回当前对话</button>
+      <div class="composer">
+        <textarea rows="2" id="chatInput" aria-label="旅行问题" placeholder="比如，帮我规划一次成都 5 日游"></textarea>
+        <div class="tool-row">
+          <div class="filters">
+            <button data-field="city"><i data-icon="pin"></i><span>目的地</span></button>
+            <button data-field="date"><i data-icon="calendar"></i><span>出发日期</span></button>
+            <button data-field="people"><i data-icon="users"></i><span>出行人数</span></button>
+          </div>
+          <button id="sendBtn" aria-label="发送" class="primary"><i data-icon="send"></i><span>发送</span></button>
+        </div>
+      </div>
+      <div id="shortcuts" aria-label="常用查询"></div>
+    </section>
+    <section class="discover">
+      <div class="title-row"><h2><i data-icon="spark"></i>旅行灵感</h2><button id="shuffle"><i data-icon="refresh"></i>换一换</button></div>
+      <div id="ideas"></div>
+    </section>
+    <footer>Smart-Travel</footer>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="title-row"><h2 id="panelTitle"></h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="panelContent"></div>
+  </dialog>
+  <dialog id="edit" aria-labelledby="editTitle">
+    <form method="dialog">
+      <div class="title-row"><h2 id="editTitle"></h2><button type="button" class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+      <input id="fieldValue" autocomplete="off" aria-labelledby="editTitle">
+      <div class="actions"><button type="button" id="resetField">清除</button><button class="primary" value="save">确定</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

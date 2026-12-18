@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart-Travel · 成都演唱会之旅</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:5vh 5vw;max-width:920px;background:#eef4f1;color:#143e38;font:16px/1.7 system-ui,sans-serif}
+header,section{padding:clamp(18px,4vw,38px);border-radius:22px}header{background:#104741;color:white}small{letter-spacing:2px;color:#b3ebd8}h1{font-size:clamp(30px,6vw,52px);margin:18px 0 6px}section{background:white;margin:16px 0}form{display:flex;gap:14px;flex-wrap:wrap}label{flex:1 0 150px}select{display:block;width:100%;font:inherit;color:inherit;padding:10px;background:#f5f8f7;border:1px solid #bed3cc;border-radius:10px;margin:6px 0 14px}output{display:block;border-top:1px solid #deebe5;padding-top:16px}strong{font-size:32px;color:#087763}aside{color:#9b4215}footer{font-size:14px;color:#46675e}p{margin:6px 0}
+</style>
+<header><small>SMART-TRAVEL　 /　 离线演示</small><h1>北京 → 成都</h1>2026 年 5 月 1 日　·　19:00 薛之谦演唱会</header>
+<section><form>
+<label>高铁二等座<select id="rail"><option value="255">G351　06:30 → 14:45</option><option value="160">G349　08:00 → 16:20</option><option value="30">G89　10:15 → 18:30</option><option value="-175">G557　13:40 → 21:55</option></select></label>
+<label>演唱会票档<select id="seat"><option>380</option><option>580</option><option>780</option><option>980</option><option>1280</option><option>1680</option></select></label>
+<label>同行人数<select id="people"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+</form><output id="plan" aria-live="polite"></output></section>
+<footer>数据取自项目 SQL 样例，仅展示部分车次。费用只含单程高铁和演唱会门票。时间差未扣除出站、交通和安检时间。此页面不联网、不调用模型、不下单。</footer>
+<script>
+const get=id=>document.getElementById(id)
+const zones=['看台C区','看台B区','看台A区','内场B区','内场A区','VIP内场']
+Array.from(get('seat').options).forEach((o,i)=>{o.value=o.text;o.text=zones[i]+' · ¥'+o.value})
+function render(){
+ const mins=Number(get('rail').value),price=Number(get('seat').value),n=Number(get('people').value)
+ const note=mins<0?'到站时已开演 '+(-mins)+' 分钟，建议换乘更早的车次。':
+ '距开演还有 '+Math.floor(mins/60)+' 小时 '+mins%60+' 分钟。'+(mins<60?'时间紧张，建议改选 G351 或 G349。':'请预留前往成都东安湖体育公园主体育场的时间。')
+ get('plan').innerHTML='<strong>¥'+((796+price)*n).toLocaleString('zh-CN')+'</strong>　'+n+' 人合计<p>每人 ¥796 高铁票 + ¥'+price+' 演唱会门票</p><'+(mins<60?'aside':'div')+'>'+note+(mins<60?'</aside>':'</div>')
+}
+document.querySelector('form').onchange=render
+render()
+</script></html>
