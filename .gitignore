@@ -1,0 +1,29 @@
+# 仅提交空白配置模板
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+*.log*
+logs/
+*.sqlite*
+*.db
+*.sql.gz
+*.dump
+*.zip
+
+# 本机环境与编辑器
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
