@@ -8,7 +8,6 @@
 
 ## 功能演示
 
-**免配置体验**　下载仓库后用浏览器打开 [docs/demo.html](docs/demo.html)。切换车次、票档和人数，查看总价和到站后剩余的时间。离线页直接使用 [示例数据](sql/insert_may01_data.sql)，不连接模型或数据库。
 
 ### 01　按开演时间筛选高铁
 
@@ -101,8 +100,4 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/api/chat -ContentType 
 ```powershell
 python -m unittest discover -s tests
 ```
-
-## 第三方组件
-
-网页使用 Marked 解析 Markdown，并通过 DOMPurify 过滤生成的 HTML。组件和许可文件见 [static/vendor](static/vendor)。
 
